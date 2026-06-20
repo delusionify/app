@@ -23,7 +23,7 @@ const LEFT_IMAGES = [
 
 const RIGHT_IMAGES = [
   '/categories_slider_backup/Luxury_car_interiors/4.jpg',
-  '/categories_slider_backup/Drip_clothing/5.jpg',
+  '/categories_slider_backup/Drip_clothing/4.jpg',
   '/categories_slider_backup/Penthouse_apartments/8.jpg',
   '/categories_slider_backup/Watches/2.jpg',
   '/categories_slider_backup/Suits/6.jpg',
