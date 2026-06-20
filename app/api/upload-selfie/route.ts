@@ -49,25 +49,20 @@ export async function POST(request: NextRequest) {
 
     const publicUrl = urlData.publicUrl
 
-    // Extract face embedding using InsightFace
-    let embedding = null
-    let embeddingError = null
+    // Queue face extraction in background (non-blocking)
+    // Don't await - let it process asynchronously
+    extractFaceEmbedding(publicUrl).catch(error => {
+      console.error('Background face extraction error:', error)
+      // Silently fail - user can still proceed without embedding
+    })
 
-    try {
-      const embeddingJson = await extractFaceEmbedding(publicUrl)
-      embedding = embeddingJson
-    } catch (error) {
-      console.error('Face extraction error:', error)
-      embeddingError = error instanceof Error ? error.message : 'Face extraction failed'
-      // Don't fail here - user can still proceed, but without identity preservation
-    }
-
+    // Return immediately with uploaded URL
     return NextResponse.json(
       {
         success: true,
         selfie_url: publicUrl,
-        embedding: embedding ? JSON.parse(embedding) : null,
-        embedding_error: embeddingError,
+        embedding: null, // Will be extracted in background
+        embedding_error: null,
       },
       { status: 200 }
     )

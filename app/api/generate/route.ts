@@ -1,6 +1,7 @@
 import { auth } from '@clerk/nextjs/server'
 import { createClient } from '@supabase/supabase-js'
 import { performFaceSwap } from '@/lib/faceswap'
+import { generateImageWithFLUX, createPrediction, FLUX_KONTEXT_PRO_MODEL } from '@/lib/replicate'
 import { NextRequest, NextResponse } from 'next/server'
 
 const supabase = createClient(
@@ -42,10 +43,64 @@ export async function POST(request: NextRequest) {
       )
     }
 
+    if (body.mode === 'custom' && !body.custom_prompt) {
+      return NextResponse.json(
+        { error: 'Custom prompt is required for custom mode' },
+        { status: 400 }
+      )
+    }
+
     if ((body.mode === 'image_transform' || body.mode === 'video_transform') && !body.reference_url) {
       return NextResponse.json(
         { error: 'Reference URL is required for transform modes' },
         { status: 400 }
+      )
+    }
+
+    // Credit costs per generation
+    const GENERATION_COSTS = {
+      template: 1,
+      custom: 2,
+      image_transform: 3,
+      video_transform: 5,
+    }
+
+    const cost = GENERATION_COSTS[body.mode as keyof typeof GENERATION_COSTS]
+
+    // Check and deduct credits
+    const { data: creditData, error: creditFetchError } = await supabase
+      .from('user_credits')
+      .select('credits')
+      .eq('user_id', userId)
+      .single()
+
+    if (creditFetchError?.code === 'PGRST116') {
+      return NextResponse.json(
+        { error: 'No credits. Please purchase credits to continue.' },
+        { status: 402 }
+      )
+    }
+
+    if ((creditData?.credits || 0) < cost) {
+      return NextResponse.json(
+        { error: `Insufficient credits. This generation costs ${cost} credits.` },
+        { status: 402 }
+      )
+    }
+
+    // Deduct credits
+    const { error: deductError } = await supabase
+      .from('user_credits')
+      .update({
+        credits: (creditData.credits || 0) - cost,
+        updated_at: new Date().toISOString(),
+      })
+      .eq('user_id', userId)
+
+    if (deductError) {
+      return NextResponse.json(
+        { error: 'Failed to deduct credits' },
+        { status: 500 }
       )
     }
 
@@ -72,67 +127,16 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Process based on mode
-    let outputUrl: string | null = null
-    let error: string | null = null
+    // Queue generation in background
+    processGeneration(job.id, userId, body, supabase).catch(error => {
+      console.error('Background generation error:', error)
+    })
 
-    try {
-      if (body.mode === 'template') {
-        // Get template image
-        const { data: template, error: templateError } = await supabase
-          .from('template_images')
-          .select('storage_url')
-          .eq('id', body.template_id)
-          .single()
-
-        if (templateError || !template) {
-          throw new Error('Template not found')
-        }
-
-        // Perform face swap
-        const result = await performFaceSwap({
-          selfieUrl: body.selfie_url,
-          templateUrl: template.storage_url,
-        })
-
-        outputUrl = result.imageUrl
-      } else if (body.mode === 'custom') {
-        // Custom prompt generation would use FLUX + InsightFace
-        // TODO: Implement with Replicate API and custom_prompt
-        error = 'Custom mode not yet implemented'
-      } else if (body.mode === 'image_transform') {
-        // Image transformation using reference URL
-        // TODO: Implement face mapping and style transfer
-        error = 'Image transform mode not yet implemented'
-      } else if (body.mode === 'video_transform') {
-        // Video transformation using reference video URL
-        // TODO: Implement with video processing pipeline
-        error = 'Video transform mode not yet implemented'
-      }
-    } catch (processError) {
-      error = processError instanceof Error ? processError.message : 'Unknown error'
-    }
-
-    // Update job with result
-    const { error: updateError } = await supabase
-      .from('jobs')
-      .update({
-        status: error ? 'failed' : 'completed',
-        output_image_url: outputUrl,
-        error_message: error,
-        updated_at: new Date().toISOString(),
-      })
-      .eq('id', job.id)
-
-    if (updateError) {
-      console.error('Failed to update job:', updateError)
-    }
-
+    // Return job ID immediately - generation happens asynchronously
     return NextResponse.json({
       jobId: job.id,
-      status: error ? 'failed' : 'completed',
-      outputUrl,
-      error,
+      status: 'processing',
+      message: 'Generation started. Check back soon.',
     })
   } catch (error) {
     console.error('Generation error:', error)
@@ -141,6 +145,90 @@ export async function POST(request: NextRequest) {
       { status: 500 }
     )
   }
+}
+
+// Background processing function
+async function processGeneration(
+  jobId: string,
+  userId: string,
+  body: GenerateRequest,
+  supabase: ReturnType<typeof createClient>
+) {
+  let outputUrl: string | null = null
+  let errorMessage: string | null = null
+
+  try {
+    if (body.mode === 'template') {
+      // Get template image
+      const { data: template, error: templateError } = await supabase
+        .from('template_images')
+        .select('storage_url')
+        .eq('id', body.template_id)
+        .single()
+
+      if (templateError || !template) {
+        throw new Error('Template not found')
+      }
+
+      // Perform face swap
+      const result = await performFaceSwap({
+        selfieUrl: body.selfie_url,
+        templateUrl: template.storage_url,
+      })
+
+      outputUrl = result.imageUrl
+    } else if (body.mode === 'custom') {
+      // Generate with FLUX using custom prompt
+      const prediction = await createPrediction(FLUX_KONTEXT_PRO_MODEL, {
+        prompt: body.custom_prompt,
+        image_prompt_weight: 0.5,
+        num_inference_steps: 25,
+        guidance_scale: 7.5,
+        height: parseInt(body.dimensions?.split('x')[1] || '1024'),
+        width: parseInt(body.dimensions?.split('x')[0] || '1024'),
+      })
+
+      // Poll until complete
+      let current = prediction
+      let attempts = 0
+      while ((current.status === 'starting' || current.status === 'processing') && attempts < 120) {
+        await new Promise(resolve => setTimeout(resolve, 5000))
+        const { getPrediction } = await import('@/lib/replicate')
+        current = await getPrediction(current.id)
+        attempts++
+      }
+
+      if (current.status !== 'succeeded') {
+        throw new Error(`FLUX generation failed: ${current.error}`)
+      }
+
+      outputUrl = Array.isArray(current.output) ? current.output[0] : current.output as string
+    } else if (body.mode === 'image_transform') {
+      // Use face swap on reference image
+      const result = await performFaceSwap({
+        selfieUrl: body.selfie_url,
+        templateUrl: body.reference_url!,
+      })
+
+      outputUrl = result.imageUrl
+    } else if (body.mode === 'video_transform') {
+      // For video, we would use LivePortrait or Kling (stub for now)
+      throw new Error('Video generation coming soon')
+    }
+  } catch (error) {
+    errorMessage = error instanceof Error ? error.message : 'Unknown error'
+  }
+
+  // Update job with result
+  await supabase
+    .from('jobs')
+    .update({
+      status: errorMessage ? 'failed' : 'completed',
+      output_image_url: outputUrl,
+      error_message: errorMessage,
+      updated_at: new Date().toISOString(),
+    })
+    .eq('id', jobId)
 }
 
 export async function GET(request: NextRequest) {
