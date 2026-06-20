@@ -9,29 +9,29 @@ interface SideScrollerProps {
 }
 
 const LEFT_IMAGES = [
-  '/templates/yachts/1.jpg',
-  '/templates/supercars/1.jpg',
-  '/templates/private_jets/1.jpg',
-  '/templates/mansions/1.jpg',
-  '/templates/penthouse_apartments/1.jpg',
-  '/templates/ski_resorts/1.jpg',
-  '/templates/helicopters/1.jpg',
-  '/templates/infinity_pools/1.jpg',
-  '/templates/casinos/1.jpg',
-  '/templates/spas/1.jpg',
+  '/categories_slider_backup/Yachts/3.jpg',
+  '/categories_slider_backup/Supercars/5.jpg',
+  '/categories_slider_backup/Helicopters/7.jpg',
+  '/categories_slider_backup/Penthouse_apartments/4.jpg',
+  '/categories_slider_backup/Infinity_pools/6.jpg',
+  '/categories_slider_backup/Yachts/8.jpg',
+  '/categories_slider_backup/Supercars/2.jpg',
+  '/categories_slider_backup/Helicopters/4.jpg',
+  '/categories_slider_backup/Watches/5.jpg',
+  '/categories_slider_backup/Suits/8.jpg',
 ]
 
 const RIGHT_IMAGES = [
-  '/templates/5star_hotels/1.jpg',
-  '/templates/beaches/1.jpg',
-  '/templates/exotic_locations/1.jpg',
-  '/templates/famous_landmarks/1.jpg',
-  '/templates/art_galleries/1.jpg',
-  '/templates/luxury_car_interiors/1.jpg',
-  '/templates/jetski/1.jpg',
-  '/templates/mountains/1.jpg',
-  '/templates/pools/1.jpg',
-  '/templates/wine_cellars/1.jpg',
+  '/categories_slider_backup/Luxury_car_interiors/4.jpg',
+  '/categories_slider_backup/Drip_clothing/5.jpg',
+  '/categories_slider_backup/Penthouse_apartments/8.jpg',
+  '/categories_slider_backup/Watches/2.jpg',
+  '/categories_slider_backup/Suits/6.jpg',
+  '/categories_slider_backup/Yachts/11.jpg',
+  '/categories_slider_backup/Supercars/8.jpg',
+  '/categories_slider_backup/Helicopters/9.jpg',
+  '/categories_slider_backup/Infinity_pools/2.jpg',
+  '/categories_slider_backup/Luxury_car_interiors/7.jpg',
 ]
 
 export function SideImageScroller({ direction, images = 'left' }: SideScrollerProps) {
