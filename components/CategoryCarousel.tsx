@@ -14,213 +14,93 @@ interface Category {
 
 const CATEGORIES: Category[] = [
   {
-    name: 'Luxury Hotels',
-    category: '5star_hotels',
-    examples: [
-      { image: '/templates/5star_hotels/hotel_selfie.jpg', label: 'Hotel Luxury' },
-      { image: '/templates/5star_hotels/hotel_selfie_2.jpg', label: 'Suite' },
-      { image: '/templates/5star_hotels/selfie_hotel_3.jpg', label: 'Penthouse' },
-      { image: '/templates/5star_hotels/crown_plaza.jpg', label: 'Lobby' },
-    ],
-  },
-  {
-    name: 'Exotic Beaches',
-    category: 'beaches',
-    examples: [
-      { image: '/templates/beaches/bali_selfie.jpg', label: 'Bali Paradise' },
-      { image: '/templates/beaches/miami_beach_selfie.jpg', label: 'Miami Beach' },
-      { image: '/templates/beaches/selfie_beach.jpg', label: 'Beach Life' },
-      { image: '/templates/beaches/bali_beach_2.jpg', label: 'Tropical' },
-    ],
-  },
-  {
-    name: 'Adventure',
-    category: 'exotic_locations',
-    examples: [
-      { image: '/templates/exotic_locations/safari_quad.webp', label: 'Safari' },
-      { image: '/templates/exotic_locations/grand_canyon_selfie.jpg', label: 'Grand Canyon' },
-      { image: '/templates/exotic_locations/elephant_selfie.jpg', label: 'Wildlife' },
-      { image: '/templates/exotic_locations/rhino_selfie.jpg', label: 'Exotic Trip' },
-    ],
-  },
-  {
-    name: 'Famous Landmarks',
-    category: 'famous_landmarks',
-    examples: [
-      { image: '/templates/famous_landmarks/venice selfie.jpg', label: 'Venice' },
-      { image: '/templates/famous_landmarks/sphi9nx selfie.jpg', label: 'Egypt' },
-      { image: '/templates/famous_landmarks/taj mahal.jpg', label: 'Asia' },
-      { image: '/templates/famous_landmarks/eiffle_tower.jpg', label: 'Europe' },
-    ],
-  },
-  {
-    name: 'Helicopter Tours',
+    name: 'Helicopters',
     category: 'helicopters',
     examples: [
-      { image: '/templates/helicopters/heli1.jpg', label: 'Scenic Flight' },
-      { image: '/templates/helicopters/heli2.jpg', label: 'Sky View' },
-      { image: '/templates/helicopters/heli3.jpg', label: 'Aerial Tour' },
-      { image: '/templates/helicopters/heli4.jpg', label: 'Heli Ride' },
-    ],
-  },
-  {
-    name: 'Private Jets',
-    category: 'private_jets',
-    examples: [
-      { image: '/templates/private_jets/images (1).jpg', label: 'Jet Interior' },
-      { image: '/templates/private_jets/images (2).jpg', label: 'Luxury Cabin' },
-      { image: '/templates/private_jets/images (3).jpg', label: 'First Class' },
-      { image: '/templates/private_jets/images (4).jpg', label: 'Sky Lounge' },
-    ],
-  },
-  {
-    name: 'Superyachts',
-    category: 'yachts',
-    examples: [
-      { image: '/templates/yachts/images (1).jpg', label: 'Yacht Deck' },
-      { image: '/templates/yachts/images (2).jpg', label: 'Sea Voyage' },
-      { image: '/templates/yachts/images (3).jpg', label: 'Yacht Party' },
-      { image: '/templates/yachts/images (5).jpg', label: 'Ocean Luxury' },
-    ],
-  },
-  {
-    name: 'Fine Dining',
-    category: 'restaurants',
-    examples: [
-      { image: '/templates/restaurants/images (1).jpg', label: 'Michelin Star' },
-      { image: '/templates/restaurants/images (2).jpg', label: 'Gourmet' },
-      { image: '/templates/restaurants/images (3).jpg', label: 'Luxury Dining' },
-      { image: '/templates/restaurants/images (4).jpg', label: 'Fine Wine' },
-    ],
-  },
-  {
-    name: 'Mansions',
-    category: 'mansions',
-    examples: [
-      { image: '/templates/mansions/images (1).jpg', label: 'Grand Mansion' },
-      { image: '/templates/mansions/images (2).jpg', label: 'Luxury Estate' },
-      { image: '/templates/mansions/images (3).jpg', label: 'Dream Home' },
-      { image: '/templates/mansions/images (4).jpg', label: 'Palace' },
-    ],
-  },
-  {
-    name: 'Penthouse',
-    category: 'penthouse_apartments',
-    examples: [
-      { image: '/templates/penthouse_apartments/images (1).jpg', label: 'City View' },
-      { image: '/templates/penthouse_apartments/images (2).jpg', label: 'Skyline' },
-      { image: '/templates/penthouse_apartments/images (3).jpg', label: 'Rooftop' },
-      { image: '/templates/penthouse_apartments/images (4).jpg', label: 'Luxury Apt' },
-    ],
-  },
-  {
-    name: 'Infinity Pools',
-    category: 'infinity_pools',
-    examples: [
-      { image: '/templates/infinity_pools/images (1).jpg', label: 'Infinity Edge' },
-      { image: '/templates/infinity_pools/images (2).jpg', label: 'Pool Paradise' },
-      { image: '/templates/infinity_pools/images (3).jpg', label: 'Sky Pool' },
-      { image: '/templates/infinity_pools/images (4).jpg', label: 'Resort' },
-    ],
-  },
-  {
-    name: 'Supercars',
-    category: 'supercars',
-    examples: [
-      { image: '/templates/supercars/images (1).jpg', label: 'Ferrari' },
-      { image: '/templates/supercars/images (2).jpg', label: 'Lamborghini' },
-      { image: '/templates/supercars/images (3).jpg', label: 'Sports Car' },
-      { image: '/templates/supercars/images (4).jpg', label: 'Luxury Auto' },
-    ],
-  },
-  {
-    name: 'Ski Resorts',
-    category: 'ski_resorts',
-    examples: [
-      { image: '/templates/ski_resorts/images (1).jpg', label: 'Alpine' },
-      { image: '/templates/ski_resorts/images (2).jpg', label: 'Snow Peak' },
-      { image: '/templates/ski_resorts/images (3).jpg', label: 'Winter Sport' },
-      { image: '/templates/ski_resorts/images (4).jpg', label: 'Ski Lodge' },
-    ],
-  },
-  {
-    name: 'Casinos',
-    category: 'casinos',
-    examples: [
-      { image: '/templates/casinos/casino_1.jpg', label: 'Vegas Night' },
-      { image: '/templates/casinos/casino_2.jpg', label: 'Poker Table' },
-      { image: '/templates/casinos/las_vegas.jpg', label: 'Las Vegas' },
-      { image: '/templates/casinos/poker.jpg', label: 'High Stakes' },
-    ],
-  },
-  {
-    name: 'Luxury Spas',
-    category: 'spas',
-    examples: [
-      { image: '/templates/spas/images (1).jpg', label: 'Wellness' },
-      { image: '/templates/spas/images (2).jpg', label: 'Spa Retreat' },
-      { image: '/templates/spas/images (3).jpg', label: 'Relaxation' },
-      { image: '/templates/spas/images (4).jpg', label: 'Massage' },
-    ],
-  },
-  {
-    name: 'Art Galleries',
-    category: 'art_galleries',
-    examples: [
-      { image: '/templates/art_galleries/art_gallery_selfie_2.webp', label: 'Gallery' },
-      { image: '/templates/art_galleries/art_gallery.jpg', label: 'Museum' },
-      { image: '/templates/art_galleries/art_2.jpg', label: 'Fine Art' },
-      { image: '/templates/art_galleries/art_3.jpg', label: 'Exhibition' },
-    ],
-  },
-  {
-    name: 'Jet Ski',
-    category: 'jetski',
-    examples: [
-      { image: '/templates/jetski/images (1).jpg', label: 'Water Sports' },
-      { image: '/templates/jetski/images (2).jpg', label: 'Speed Boat' },
-      { image: '/templates/jetski/images (3).jpg', label: 'Ocean Fun' },
-      { image: '/templates/jetski/images (4).jpg', label: 'Adrenaline' },
-    ],
-  },
-  {
-    name: 'Mountains',
-    category: 'mountains',
-    examples: [
-      { image: '/templates/mountains/images (1).jpg', label: 'Peak' },
-      { image: '/templates/mountains/images (2).jpg', label: 'Summit' },
-      { image: '/templates/mountains/images (3).jpg', label: 'Alpine' },
-      { image: '/templates/mountains/images (4).jpg', label: 'Landscape' },
-    ],
-  },
-  {
-    name: 'Luxury Pools',
-    category: 'pools',
-    examples: [
-      { image: '/templates/pools/images (1).jpg', label: 'Pool Party' },
-      { image: '/templates/pools/images (2).jpg', label: 'Resort Pool' },
-      { image: '/templates/pools/images (3).jpg', label: 'Swim' },
-      { image: '/templates/pools/images (4).jpg', label: 'Aquatic' },
-    ],
-  },
-  {
-    name: 'Wine Cellars',
-    category: 'wine_cellars',
-    examples: [
-      { image: '/templates/wine_cellars/images (1).jpg', label: 'Vintage' },
-      { image: '/templates/wine_cellars/images (2).jpg', label: 'Cellar' },
-      { image: '/templates/wine_cellars/images (3).jpg', label: 'Wine' },
-      { image: '/templates/wine_cellars/images (4).jpg', label: 'Collection' },
+      { image: '/categories_slider_backup/Helicopters/2.jpg', label: 'Aerial View' },
+      { image: '/categories_slider_backup/Helicopters/5.jpg', label: 'Sky Tour' },
+      { image: '/categories_slider_backup/Helicopters/8.jpg', label: 'Scenic Flight' },
+      { image: '/categories_slider_backup/Helicopters/10.jpg', label: 'Heli Ride' },
     ],
   },
   {
     name: 'Luxury Car Interiors',
     category: 'luxury_car_interiors',
     examples: [
-      { image: '/templates/luxury_car_interiors/images (1).jpg', label: 'Bentley' },
-      { image: '/templates/luxury_car_interiors/images (2).jpg', label: 'Rolls Royce' },
-      { image: '/templates/luxury_car_interiors/images (3).jpg', label: 'Interior' },
-      { image: '/templates/luxury_car_interiors/images (4).jpg', label: 'Luxury' },
+      { image: '/categories_slider_backup/Luxury_car_interiors/3.jpg', label: 'Bentley' },
+      { image: '/categories_slider_backup/Luxury_car_interiors/6.jpg', label: 'Rolls Royce' },
+      { image: '/categories_slider_backup/Luxury_car_interiors/9.jpg', label: 'Premium Cabin' },
+      { image: '/categories_slider_backup/Luxury_car_interiors/11.jpg', label: 'Luxury Ride' },
+    ],
+  },
+  {
+    name: 'Yachts',
+    category: 'yachts',
+    examples: [
+      { image: '/categories_slider_backup/Yachts/2.jpg', label: 'Yacht Deck' },
+      { image: '/categories_slider_backup/Yachts/5.jpg', label: 'Ocean Voyage' },
+      { image: '/categories_slider_backup/Yachts/9.jpg', label: 'Superyacht' },
+      { image: '/categories_slider_backup/Yachts/12.jpg', label: 'Sea Luxury' },
+    ],
+  },
+  {
+    name: 'Watches',
+    category: 'watches',
+    examples: [
+      { image: '/categories_slider_backup/Watches/1.jpg', label: 'Rolex' },
+      { image: '/categories_slider_backup/Watches/4.jpg', label: 'Luxury Timepiece' },
+      { image: '/categories_slider_backup/Watches/7.jpg', label: 'Swiss Watch' },
+      { image: '/categories_slider_backup/Watches/9.jpg', label: 'Premium Piece' },
+    ],
+  },
+  {
+    name: 'Supercars',
+    category: 'supercars',
+    examples: [
+      { image: '/categories_slider_backup/Supercars/3.jpg', label: 'Ferrari' },
+      { image: '/categories_slider_backup/Supercars/6.jpg', label: 'Lamborghini' },
+      { image: '/categories_slider_backup/Supercars/10.jpg', label: 'Sports Car' },
+      { image: '/categories_slider_backup/Supercars/14.jpg', label: 'Supercar' },
+    ],
+  },
+  {
+    name: 'Penthouse Apartments',
+    category: 'penthouse_apartments',
+    examples: [
+      { image: '/categories_slider_backup/Penthouse_apartments/2.jpg', label: 'City View' },
+      { image: '/categories_slider_backup/Penthouse_apartments/5.jpg', label: 'Skyline' },
+      { image: '/categories_slider_backup/Penthouse_apartments/7.jpg', label: 'Rooftop Luxury' },
+      { image: '/categories_slider_backup/Penthouse_apartments/9.jpg', label: 'Sky Residence' },
+    ],
+  },
+  {
+    name: 'Suits',
+    category: 'suits',
+    examples: [
+      { image: '/categories_slider_backup/Suits/2.jpg', label: 'Designer Suit' },
+      { image: '/categories_slider_backup/Suits/4.jpg', label: 'Luxury Fashion' },
+      { image: '/categories_slider_backup/Suits/7.jpg', label: 'Premium Attire' },
+      { image: '/categories_slider_backup/Suits/10.jpg', label: 'Tailored' },
+    ],
+  },
+  {
+    name: 'Infinity Pools',
+    category: 'infinity_pools',
+    examples: [
+      { image: '/categories_slider_backup/Infinity_pools/1.jpg', label: 'Infinity Edge' },
+      { image: '/categories_slider_backup/Infinity_pools/3.jpg', label: 'Pool Paradise' },
+      { image: '/categories_slider_backup/Infinity_pools/5.jpg', label: 'Sky Pool' },
+      { image: '/categories_slider_backup/Infinity_pools/8.jpg', label: 'Resort Luxury' },
+    ],
+  },
+  {
+    name: 'Drip Clothing',
+    category: 'drip_clothing',
+    examples: [
+      { image: '/categories_slider_backup/Drip_clothing/2.jpg', label: 'High Fashion' },
+      { image: '/categories_slider_backup/Drip_clothing/4.jpg', label: 'Luxury Wear' },
+      { image: '/categories_slider_backup/Drip_clothing/7.jpg', label: 'Designer Drip' },
+      { image: '/categories_slider_backup/Drip_clothing/9.jpg', label: 'Street Style' },
     ],
   },
 ]
