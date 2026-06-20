@@ -9,11 +9,13 @@ const supabase = createClient(
 )
 
 interface GenerateRequest {
-  mode: 'template' | 'custom' | 'video'
-  selfieUrl: string
-  templateId?: string
-  customPrompt?: string
-  videoUrl?: string
+  mode: 'template' | 'custom' | 'image_transform' | 'video_transform'
+  selfie_url: string
+  template_id?: string
+  custom_prompt?: string
+  reference_url?: string
+  is_video?: boolean
+  dimensions?: string
 }
 
 export async function POST(request: NextRequest) {
@@ -26,16 +28,23 @@ export async function POST(request: NextRequest) {
     const body: GenerateRequest = await request.json()
 
     // Validate input
-    if (!body.selfieUrl) {
+    if (!body.selfie_url) {
       return NextResponse.json(
         { error: 'Selfie image is required' },
         { status: 400 }
       )
     }
 
-    if (body.mode === 'template' && !body.templateId) {
+    if (body.mode === 'template' && !body.template_id) {
       return NextResponse.json(
         { error: 'Template ID is required for template mode' },
+        { status: 400 }
+      )
+    }
+
+    if ((body.mode === 'image_transform' || body.mode === 'video_transform') && !body.reference_url) {
+      return NextResponse.json(
+        { error: 'Reference URL is required for transform modes' },
         { status: 400 }
       )
     }
@@ -47,10 +56,11 @@ export async function POST(request: NextRequest) {
         user_id: userId,
         mode: body.mode,
         status: 'processing',
-        selfie_url: body.selfieUrl,
-        input_template: body.templateId || null,
-        input_prompt: body.customPrompt || null,
-        input_video_url: body.videoUrl || null,
+        selfie_url: body.selfie_url,
+        input_template: body.template_id || null,
+        input_prompt: body.custom_prompt || null,
+        input_video_url: body.reference_url || null,
+        output_dimensions: body.dimensions || null,
       })
       .select()
       .single()
@@ -72,7 +82,7 @@ export async function POST(request: NextRequest) {
         const { data: template, error: templateError } = await supabase
           .from('template_images')
           .select('storage_url')
-          .eq('id', body.templateId)
+          .eq('id', body.template_id)
           .single()
 
         if (templateError || !template) {
@@ -81,19 +91,23 @@ export async function POST(request: NextRequest) {
 
         // Perform face swap
         const result = await performFaceSwap({
-          selfieUrl: body.selfieUrl,
+          selfieUrl: body.selfie_url,
           templateUrl: template.storage_url,
         })
 
         outputUrl = result.imageUrl
       } else if (body.mode === 'custom') {
         // Custom prompt generation would use FLUX + InsightFace
-        // For now, placeholder
+        // TODO: Implement with Replicate API and custom_prompt
         error = 'Custom mode not yet implemented'
-      } else if (body.mode === 'video') {
-        // Video generation would use LivePortrait + Kling
-        // For now, placeholder
-        error = 'Video mode not yet implemented'
+      } else if (body.mode === 'image_transform') {
+        // Image transformation using reference URL
+        // TODO: Implement face mapping and style transfer
+        error = 'Image transform mode not yet implemented'
+      } else if (body.mode === 'video_transform') {
+        // Video transformation using reference video URL
+        // TODO: Implement with video processing pipeline
+        error = 'Video transform mode not yet implemented'
       }
     } catch (processError) {
       error = processError instanceof Error ? processError.message : 'Unknown error'
