@@ -36,7 +36,7 @@ export function FeatureFlipCard({ title, description, icon, steps }: FeatureFlip
       >
         {/* Front of card */}
         <div
-          className="premium-card p-8 text-center space-y-3 flex flex-col items-center justify-center w-full h-full"
+          className="premium-card p-8 text-center space-y-4 flex flex-col items-center justify-center w-full h-full"
           style={{
             backfaceVisibility: 'hidden',
             WebkitBackfaceVisibility: 'hidden',
@@ -46,14 +46,14 @@ export function FeatureFlipCard({ title, description, icon, steps }: FeatureFlip
           }}
         >
           <div className="flex justify-center">{icon}</div>
-          <h3 className="text-lg font-semibold text-slate-100">{title}</h3>
-          <p className="text-slate-400 text-sm">{description}</p>
-          <p className="text-xs text-purple-400 mt-4">Hover to see usage steps</p>
+          <h3 className="text-2xl font-bold text-slate-100">{title}</h3>
+          <p className="text-slate-400 text-base leading-relaxed">{description}</p>
+          <p className="text-sm text-purple-400 mt-2">Hover to learn more</p>
         </div>
 
         {/* Back of card */}
         <div
-          className="premium-card p-6 text-left flex flex-col w-full h-full"
+          className="premium-card p-8 text-left flex flex-col w-full h-full overflow-hidden"
           style={{
             backfaceVisibility: 'hidden',
             WebkitBackfaceVisibility: 'hidden',
@@ -63,17 +63,11 @@ export function FeatureFlipCard({ title, description, icon, steps }: FeatureFlip
             left: 0,
           }}
         >
-          <h3 className="text-base font-semibold text-purple-300 mb-3 flex-shrink-0">How to Use</h3>
-          <div className="space-y-2 overflow-hidden">
+          <div className="space-y-4 overflow-hidden flex flex-col h-full justify-center">
             {steps.map((step) => (
-              <div key={step.number} className="space-y-0.5">
-                <div className="flex items-start gap-2">
-                  <span className="text-purple-400 font-bold text-xs flex-shrink-0 mt-0.5">{step.number}.</span>
-                  <div className="min-w-0">
-                    <p className="text-slate-100 text-xs font-medium leading-tight">{step.title}</p>
-                    <p className="text-slate-400 text-xs leading-tight">{step.description}</p>
-                  </div>
-                </div>
+              <div key={step.number} className="space-y-2">
+                <p className="text-slate-100 text-lg font-semibold leading-tight">{step.title}</p>
+                <p className="text-slate-300 text-sm leading-relaxed">{step.description}</p>
               </div>
             ))}
           </div>

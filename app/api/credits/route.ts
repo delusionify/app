@@ -25,7 +25,7 @@ export async function GET(request: NextRequest) {
     const { data: creditData, error } = await supabase
       .from('user_credits')
       .select('credits, total_purchased')
-      .eq('user_id', userId)
+      .eq('user_id', userId) // userId from Clerk is already a UUID
       .single()
 
     if (error?.code === 'PGRST116') {

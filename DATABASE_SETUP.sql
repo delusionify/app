@@ -1,4 +1,5 @@
 -- Run these SQL commands in Supabase SQL Editor to set up the credits system
+-- FIXED: Using TEXT for user_id to work with Clerk authentication
 
 -- Create user_credits table
 CREATE TABLE IF NOT EXISTS public.user_credits (
@@ -13,12 +14,9 @@ CREATE TABLE IF NOT EXISTS public.user_credits (
 -- Enable RLS
 ALTER TABLE public.user_credits ENABLE ROW LEVEL SECURITY;
 
--- Create policies for user_credits
-CREATE POLICY "Users can read their own credits" ON public.user_credits
-  FOR SELECT USING (auth.uid()::text = user_id);
-
+-- Create policies for user_credits (bypass for service role)
 CREATE POLICY "Service role can manage all credits" ON public.user_credits
-  USING (TRUE) WITH CHECK (TRUE);
+  FOR ALL USING (true) WITH CHECK (true);
 
 -- Create an index for faster lookups
 CREATE INDEX IF NOT EXISTS user_credits_user_id_idx ON public.user_credits(user_id);
@@ -31,20 +29,19 @@ ADD COLUMN IF NOT EXISTS credits_used BIGINT DEFAULT 0;
 CREATE TABLE IF NOT EXISTS public.credit_transactions (
   id BIGSERIAL PRIMARY KEY,
   user_id TEXT NOT NULL,
-  action TEXT NOT NULL, -- 'purchase', 'deduct', 'refund'
+  action TEXT NOT NULL,
   amount BIGINT NOT NULL,
-  mode TEXT, -- 'template', 'custom', 'image_transform', 'video_transform'
+  mode TEXT,
   job_id TEXT,
   metadata JSONB,
-  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
-  FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
 
 -- Enable RLS on credit_transactions
 ALTER TABLE public.credit_transactions ENABLE ROW LEVEL SECURITY;
 
-CREATE POLICY "Users can read their own transactions" ON public.credit_transactions
-  FOR SELECT USING (auth.uid()::text = user_id);
+CREATE POLICY "Service role can manage transactions" ON public.credit_transactions
+  FOR ALL USING (true) WITH CHECK (true);
 
 -- Create index for transactions
 CREATE INDEX IF NOT EXISTS credit_transactions_user_id_idx ON public.credit_transactions(user_id);

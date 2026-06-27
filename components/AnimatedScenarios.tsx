@@ -4,10 +4,10 @@ import { useEffect, useState } from 'react'
 
 const SCENARIOS = [
   'You on a private jet',
-  'Eating dinner with Donald Trump',
+  'Wearing a Gucci outfit',
   'Driving a Ferrari',
   'Rolex on your wrist',
-  'Day out with the Kardashians',
+  'With a Rolex on your wrist',
 ]
 
 export function AnimatedScenarios() {

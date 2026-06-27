@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { useState } from 'react'
 import BeforeAfterSlider from '@/components/BeforeAfterSlider'
 import CategoryCarousel from '@/components/CategoryCarousel'
+import LuxuryHotPicsSlider from '@/components/LuxuryHotPicsSlider'
 import { FAQAccordion } from '@/components/FAQAccordion'
 import { AnimatedScenarios } from '@/components/AnimatedScenarios'
 import { FeatureFlipCard } from '@/components/FeatureFlipCard'
@@ -160,7 +161,7 @@ export default function Page() {
         {/* Hero Section with Side Scrollers */}
         <div className="relative">
           {/* Left Scroller - Absolute Positioning */}
-          <div className="absolute left-0 top-0 bottom-0 hidden lg:flex">
+          <div className="absolute left-0 top-0 bottom-0 hidden lg:flex z-20">
             <SideImageScroller direction="down" images="left" />
           </div>
 
@@ -187,16 +188,7 @@ export default function Page() {
           <div className="absolute inset-0 bg-slate-950/60" style={{ zIndex: 1 }} />
 
           {/* Content wrapper - TEXT NOT AFFECTED BY MASK */}
-          <div className="relative z-10">
-          {/* Star Rating */}
-          <div className="flex justify-center gap-0.5 md:gap-1 text-lg md:text-2xl">
-            <span>⭐</span>
-            <span>⭐</span>
-            <span>⭐</span>
-            <span>⭐</span>
-            <span>⭐</span>
-          </div>
-
+          <div className="relative z-30">
           <h1 className="leading-tight">
             <span className="text-3xl sm:text-4xl md:text-6xl font-bold text-slate-100">Turn Any Delusion Into </span>
             <span className="text-4xl sm:text-5xl md:text-8xl font-bold bg-gradient-to-r from-purple-300 via-purple-400 to-purple-500 bg-clip-text text-transparent animate-gradient-flow drop-shadow-lg" style={{ filter: 'drop-shadow(0 0 20px rgba(168, 85, 247, 0.8))' }}>Reality</span>
@@ -237,7 +229,7 @@ export default function Page() {
         </div>
 
           {/* Right Scroller - Absolute Positioning */}
-          <div className="absolute right-0 top-0 bottom-0 hidden lg:flex">
+          <div className="absolute right-0 top-0 bottom-0 hidden lg:flex z-20">
             <SideImageScroller direction="up" images="right" />
           </div>
         </div>
@@ -302,7 +294,12 @@ export default function Page() {
           </div>
         </div>
 
-        {/* Category Carousel Section */}
+        {/* Luxury Hot Pics Slider */}
+        <div className="max-w-6xl mx-auto mt-20">
+          <LuxuryHotPicsSlider />
+        </div>
+
+        {/* Featured Pictures Section */}
         <div className="max-w-6xl mx-auto mt-20">
           <CategoryCarousel />
         </div>
@@ -327,30 +324,15 @@ export default function Page() {
               steps={[
                 {
                   number: 1,
-                  title: 'Upload Your Selfie',
-                  description: 'Take a clear photo of yourself or upload an existing one',
-                },
-                {
-                  number: 2,
-                  title: 'Choose a Template',
-                  description: 'Browse our curated luxury lifestyle templates',
-                },
-                {
-                  number: 3,
-                  title: 'Face Detection',
-                  description: 'AI extracts and analyzes your face embedding',
-                },
-                {
-                  number: 4,
-                  title: 'Generate',
-                  description: 'InsightFace swaps your face into the template seamlessly',
+                  title: 'How It Works',
+                  description: 'Choose from our curated luxury lifestyle templates. Our advanced face-swap AI seamlessly places your face onto the template scene while preserving your unique facial features and identity. Get photorealistic results instantly, ready to download and share.',
                 },
               ]}
             />
 
             <FeatureFlipCard
               title="Custom Prompts"
-              description="Describe any scenario you can imagine"
+              description="Transform reference images with your prompts"
               icon={
                 <svg className="h-12 w-12 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
@@ -364,30 +346,15 @@ export default function Page() {
               steps={[
                 {
                   number: 1,
-                  title: 'Upload Your Selfie',
-                  description: 'Take a clear photo of yourself or upload an existing one',
-                },
-                {
-                  number: 2,
-                  title: 'Write Your Scenario',
-                  description: 'Describe any luxury lifestyle scenario you want to appear in',
-                },
-                {
-                  number: 3,
-                  title: 'AI Enhancement',
-                  description: 'GPT-5 mini enhances your prompt for better results',
-                },
-                {
-                  number: 4,
-                  title: 'Generate',
-                  description: 'FLUX creates a stunning image matching your vision',
+                  title: 'How It Works',
+                  description: 'Upload a reference photo as your transformation base. Write a prompt describing your desired changes (e.g., "Rolex watch", "Gucci tracksuit"). Claude AI enhances your prompt for precise guidance. Your face is seamlessly swapped into the transformed reference image, creating photorealistic results.',
                 },
               ]}
             />
 
             <FeatureFlipCard
-              title="Images & Videos"
-              description="Transform any image or video you provide"
+              title="Reference Images"
+              description="Upload any image to use as your transformation base"
               icon={
                 <svg className="h-12 w-12 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
@@ -407,23 +374,8 @@ export default function Page() {
               steps={[
                 {
                   number: 1,
-                  title: 'Upload Your Selfie',
-                  description: 'Take a clear photo of yourself or upload an existing one',
-                },
-                {
-                  number: 2,
-                  title: 'Choose Your Media',
-                  description: 'Upload a target image or video you want to transform into',
-                },
-                {
-                  number: 3,
-                  title: 'Face Swap',
-                  description: 'Advanced AI replaces the face while preserving your identity',
-                },
-                {
-                  number: 4,
-                  title: 'Download',
-                  description: 'Get your transformed image or video instantly',
+                  title: 'How It Works',
+                  description: 'Upload any reference image such as a luxury scene, outfit, location, or moment you want to appear in. Optionally add a prompt to fine-tune the transformation. Your face is seamlessly swapped into the reference, creating a photorealistic image of yourself in that scene.',
                 },
               ]}
             />

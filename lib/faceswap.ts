@@ -1,9 +1,3 @@
-import Replicate from 'replicate'
-
-const replicate = new Replicate({
-  auth: process.env.REPLICATE_API_TOKEN,
-})
-
 interface FaceSwapInput {
   selfieUrl: string
   templateUrl: string
@@ -16,66 +10,69 @@ interface FaceSwapResult {
 
 export async function performFaceSwap(input: FaceSwapInput): Promise<FaceSwapResult> {
   try {
-    console.log('Starting face swap...')
-    console.log('Selfie:', input.selfieUrl)
-    console.log('Template:', input.templateUrl)
+    console.log('[FACESWAP] Starting face swap with Magic Hour API...')
+    console.log('[FACESWAP] Selfie:', input.selfieUrl)
+    console.log('[FACESWAP] Template:', input.templateUrl)
 
-    // Use InsightFace + PuLID via Replicate for identity-preserving face swap
-    const output = await replicate.run('zsxkzm/face-swap:00efbde38f4e5d4514bc37e0b4e2c0cf5912256fe01a3abf6db98e50e3b0b6e8', {
-      inputs: {
-        source_image: input.selfieUrl,
-        target_image: input.templateUrl,
-        improved_quality: true,
-      },
-    }) as string[]
+    const apiKey = process.env.MAGIC_HOUR_API_KEY
+    console.log('[FACESWAP] API Key exists:', !!apiKey)
 
-    if (!output || output.length === 0) {
-      throw new Error('No output from face swap model')
+    if (!apiKey) {
+      throw new Error('Magic Hour API key not configured')
     }
 
-    return {
-      imageUrl: output[0],
-      jobId: Date.now().toString(),
-    }
-  } catch (error) {
-    console.error('Face swap error:', error)
-    throw new Error(`Face swap failed: ${error instanceof Error ? error.message : 'Unknown error'}`)
-  }
-}
-
-// Alternative: Use InsightFace directly for more control
-export async function performFaceSwapAdvanced(input: FaceSwapInput): Promise<FaceSwapResult> {
-  try {
-    console.log('Starting advanced face swap with InsightFace + PuLID...')
-
-    // Extract face embedding from selfie
-    const faceEmbedding = await replicate.run(
-      'daanelson/insightface:06c35fef8d1e1cf0e1be8f22a78a1b1330f9f7ca7e66c8cd48d5e955f2c5a969',
-      {
-        inputs: {
-          image: input.selfieUrl,
-        },
+    const requestBody = {
+      start_seconds: 0,
+      end_seconds: 1,
+      assets: {
+        source_image_url: input.selfieUrl,
+        target_image_url: input.templateUrl,
       }
-    )
-
-    // Perform face swap with PuLID for identity preservation
-    const output = await replicate.run('daanelson/face-swap:c359b7ba9cf07c4cc3d283885da82e88b13dfa05ce57e5561b6aaca568dd5b3f', {
-      inputs: {
-        source_image: input.selfieUrl,
-        target_image: input.templateUrl,
-      },
-    }) as string[]
-
-    if (!output || output.length === 0) {
-      throw new Error('No output from advanced face swap')
     }
 
+    console.log('[FACESWAP] Request body:', JSON.stringify(requestBody))
+
+    // Call Magic Hour API for realistic face-swap
+    console.log('[FACESWAP] Calling Magic Hour API v1...')
+    const response = await fetch('https://api.magichour.ai/v1/face-swap', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(requestBody),
+    })
+
+    console.log('[FACESWAP] Response status:', response.status)
+    console.log('[FACESWAP] Response ok:', response.ok)
+
+    if (!response.ok) {
+      const responseText = await response.text()
+      console.log('[FACESWAP] Error response:', responseText)
+      try {
+        const errorData = JSON.parse(responseText)
+        throw new Error(`Magic Hour API error (${response.status}): ${errorData.message || responseText}`)
+      } catch {
+        throw new Error(`Magic Hour API error (${response.status}): ${responseText}`)
+      }
+    }
+
+    const data = await response.json()
+    console.log('[FACESWAP] Success response:', JSON.stringify(data))
+
+    // Try different response field names
+    const imageUrl = data.result_image_url || data.output_url || data.image_url || data.result?.image_url
+    if (!imageUrl) {
+      throw new Error('No output image from Magic Hour API. Response: ' + JSON.stringify(data))
+    }
+
+    console.log('[FACESWAP] Result image URL:', imageUrl)
     return {
-      imageUrl: output[0],
-      jobId: Date.now().toString(),
+      imageUrl: imageUrl,
+      jobId: data.job_id || data.id || Date.now().toString(),
     }
   } catch (error) {
-    console.error('Advanced face swap error:', error)
-    throw new Error(`Advanced face swap failed: ${error instanceof Error ? error.message : 'Unknown error'}`)
+    console.error('[FACESWAP] Face swap error:', error)
+    throw new Error(`Face swap failed: ${error instanceof Error ? error.message : 'Unknown error'}`)
   }
 }

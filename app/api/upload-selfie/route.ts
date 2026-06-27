@@ -1,5 +1,5 @@
-import { auth } from '@clerk/nextjs'
-import { supabase } from '@/lib/supabase'
+import { auth } from '@clerk/nextjs/server'
+import { supabaseServer } from '@/lib/supabase'
 import { extractFaceEmbedding } from '@/lib/replicate'
 import { NextRequest, NextResponse } from 'next/server'
 
@@ -28,22 +28,22 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'File size exceeds 10MB' }, { status: 400 })
     }
 
-    // Upload to Supabase Storage
+    // Upload to Supabase Storage using service role (bypasses RLS)
     const fileName = `${userId}-${Date.now()}.${file.name.split('.').pop()}`
-    const { data: uploadData, error: uploadError } = await supabase.storage
+    const { data: uploadData, error: uploadError } = await supabaseServer.storage
       .from('selfies')
-      .upload(`${userId}/${fileName}`, file)
+      .upload(`${userId}/${fileName}`, file, { upsert: false })
 
     if (uploadError) {
-      console.error('Upload error:', uploadError)
+      console.error('Upload error details:', uploadError)
       return NextResponse.json(
-        { error: 'Failed to upload file' },
+        { error: `Upload failed: ${uploadError.message || 'Unknown error'}`, details: uploadError },
         { status: 500 }
       )
     }
 
     // Get public URL
-    const { data: urlData } = supabase.storage
+    const { data: urlData } = supabaseServer.storage
       .from('selfies')
       .getPublicUrl(`${userId}/${fileName}`)
 

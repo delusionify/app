@@ -1,19 +1,15 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { useAuth } from '@clerk/nextjs'
 import Image from 'next/image'
 import Link from 'next/link'
-import { GenerationTypeSelector, type GenerationType } from '@/components/GenerationTypeSelector'
-import { TemplateWorkflow } from '@/components/workflows/TemplateWorkflow'
-import { CustomPromptWorkflow } from '@/components/workflows/CustomPromptWorkflow'
-import { FromReferenceWorkflow } from '@/components/workflows/FromReferenceWorkflow'
+import { UnifiedWorkflow } from '@/components/workflows/UnifiedWorkflow'
 
 export default function WorkflowPage() {
   const { userId, isLoaded } = useAuth()
   const router = useRouter()
-  const [generationType, setGenerationType] = useState<GenerationType | null>(null)
 
   useEffect(() => {
     if (isLoaded && !userId) {
@@ -47,32 +43,12 @@ export default function WorkflowPage() {
               className="h-16 md:h-20 w-auto"
             />
           </Link>
-
-          {/* Back Button */}
-          {generationType && (
-            <button
-              onClick={() => setGenerationType(null)}
-              className="p-2 text-slate-400 hover:text-slate-100 hover:bg-slate-800 rounded-lg transition-colors"
-            >
-              <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-            </button>
-          )}
         </div>
       </header>
 
       {/* Content */}
       <main className="container mx-auto px-4 py-8 md:py-16 max-w-5xl">
-        {!generationType ? (
-          <GenerationTypeSelector onSelect={setGenerationType} />
-        ) : generationType === 'template' ? (
-          <TemplateWorkflow />
-        ) : generationType === 'custom' ? (
-          <CustomPromptWorkflow />
-        ) : (
-          <FromReferenceWorkflow />
-        )}
+        <UnifiedWorkflow />
       </main>
 
       {/* Footer */}

@@ -89,27 +89,20 @@ export function SelfieUploadStep({ onSuccess, isLoading = false }: SelfieUploadS
   }
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h2 className="text-3xl font-bold gradient-text mb-3">Upload Your Selfie</h2>
-        <p className="text-slate-400 text-lg">
-          Choose a clear, well-lit photo of yourself. We'll use AI to place you in luxury lifestyle scenarios.
-        </p>
-      </div>
-
+    <div className="space-y-4">
       {preview && (
-        <div className="rounded-xl overflow-hidden border border-slate-800 shadow-xl">
+        <div className="rounded-xl overflow-hidden border border-slate-800 shadow-xl mx-auto max-w-xs">
           <img
             src={preview}
             alt="Preview"
-            className="w-full max-h-96 object-cover"
+            className="w-full h-80 object-cover aspect-square"
             loading="eager"
           />
         </div>
       )}
 
       <div
-        className={`rounded-xl border-2 border-dashed transition-all p-16 text-center cursor-pointer ${
+        className={`rounded-xl border-2 border-dashed transition-all p-8 text-center cursor-pointer ${
           isDragging
             ? 'border-indigo-500 bg-indigo-500/5'
             : 'border-slate-700 bg-slate-800/50 hover:border-indigo-500/50'
@@ -120,7 +113,7 @@ export function SelfieUploadStep({ onSuccess, isLoading = false }: SelfieUploadS
         onClick={() => fileInputRef.current?.click()}
       >
         <svg
-          className="mx-auto h-16 w-16 text-slate-400 mb-4"
+          className="mx-auto h-10 w-10 text-slate-400 mb-2"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -132,10 +125,10 @@ export function SelfieUploadStep({ onSuccess, isLoading = false }: SelfieUploadS
             d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
           />
         </svg>
-        <p className="text-slate-200 mb-2 text-lg font-medium">
+        <p className="text-slate-200 mb-1 text-sm font-medium">
           {uploadLoading || isLoading ? 'Uploading and analyzing...' : 'Upload your selfie to begin'}
         </p>
-        <p className="text-sm text-slate-400">Drag and drop or click to select</p>
+        <p className="text-xs text-slate-400">Drag and drop or click to select</p>
         <input
           ref={fileInputRef}
           type="file"
@@ -144,6 +137,29 @@ export function SelfieUploadStep({ onSuccess, isLoading = false }: SelfieUploadS
           onChange={handleInputChange}
           disabled={uploadLoading || isLoading}
         />
+
+        {/* Photo Requirements Inside Box */}
+        <div className="mt-4 pt-4 border-t border-slate-700 space-y-2">
+          <h4 className="text-xs font-semibold text-slate-100">Photo Requirements</h4>
+          <ul className="space-y-1 text-xs text-slate-400">
+            <li className="flex items-center gap-1.5 justify-center">
+              <span className="text-green-400">✓</span>
+              <span>Clear facial features (30-60% of image)</span>
+            </li>
+            <li className="flex items-center gap-1.5 justify-center">
+              <span className="text-green-400">✓</span>
+              <span>Well-lit photo</span>
+            </li>
+            <li className="flex items-center gap-1.5 justify-center">
+              <span className="text-green-400">✓</span>
+              <span>JPG, PNG, or WebP format</span>
+            </li>
+            <li className="flex items-center gap-1.5 justify-center">
+              <span className="text-green-400">✓</span>
+              <span>Max 10MB file size</span>
+            </li>
+          </ul>
+        </div>
       </div>
 
       {error && (
@@ -174,32 +190,6 @@ export function SelfieUploadStep({ onSuccess, isLoading = false }: SelfieUploadS
           </div>
         </div>
       )}
-
-      <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-6 space-y-4">
-        <h3 className="font-semibold text-slate-100">Photo Requirements</h3>
-        <ul className="space-y-2 text-sm text-slate-400">
-          <li className="flex items-start gap-2">
-            <span className="text-indigo-400 mt-0.5">✓</span>
-            <span>Clear facial features visible (face filling 30-60% of image)</span>
-          </li>
-          <li className="flex items-start gap-2">
-            <span className="text-indigo-400 mt-0.5">✓</span>
-            <span>Well-lit photo (avoid heavy shadows)</span>
-          </li>
-          <li className="flex items-start gap-2">
-            <span className="text-indigo-400 mt-0.5">✓</span>
-            <span>JPG, PNG, or WebP format</span>
-          </li>
-          <li className="flex items-start gap-2">
-            <span className="text-indigo-400 mt-0.5">✓</span>
-            <span>Max 10MB file size</span>
-          </li>
-          <li className="flex items-start gap-2">
-            <span className="text-indigo-400 mt-0.5">✓</span>
-            <span>Front-facing or slight angle (avoid profile)</span>
-          </li>
-        </ul>
-      </div>
     </div>
   )
 }

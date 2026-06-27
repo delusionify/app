@@ -102,40 +102,12 @@ export const KLING_VIDEO_MODEL = 'kling-ai/kling-video:5d5f1f0f7c4c4c4c4c4c4c4c4
 // LivePortrait - Video face swapping
 export const LIVEPORTRAIT_MODEL = 'liveportrait:face-swap'
 
-// Face extraction via InsightFace
+// Face extraction via InsightFace (deprecated - using face-swap instead)
 export async function extractFaceEmbedding(imageUrl: string): Promise<string> {
-  const prediction = await createPrediction(INSIGHTFACE_MODEL, {
-    image: imageUrl,
-  })
-
-  // For InsightFace, we need to poll until completion
-  let current = prediction
-  let attempts = 0
-  const maxAttempts = 60 // 5 minutes with 5s interval
-
-  while (
-    current.status === 'starting' ||
-    current.status === 'processing'
-  ) {
-    if (attempts > maxAttempts) {
-      throw new Error('Face extraction timed out')
-    }
-
-    await new Promise(resolve => setTimeout(resolve, 5000)) // Wait 5s
-    current = await getPrediction(prediction.id)
-    attempts++
-  }
-
-  if (current.status === 'failed') {
-    throw new Error(`Face extraction failed: ${current.error}`)
-  }
-
-  if (!current.output) {
-    throw new Error('No embedding returned from InsightFace')
-  }
-
-  // Output is typically a JSON string with embedding data
-  return JSON.stringify(current.output)
+  // Note: Face extraction is now handled inline during face-swap
+  // This function is kept for backwards compatibility but is a no-op
+  console.log('Face extraction called but not needed for current pipeline')
+  return JSON.stringify({ status: 'skipped' })
 }
 
 // Generate image with FLUX and identity preservation

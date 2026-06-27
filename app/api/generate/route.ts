@@ -13,6 +13,7 @@ interface GenerateRequest {
   mode: 'template' | 'custom' | 'image_transform' | 'video_transform'
   selfie_url: string
   template_id?: string
+  template_url?: string
   custom_prompt?: string
   reference_url?: string
   is_video?: boolean
@@ -36,9 +37,9 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    if (body.mode === 'template' && !body.template_id) {
+    if (body.mode === 'template' && !body.template_id && !body.template_url) {
       return NextResponse.json(
-        { error: 'Template ID is required for template mode' },
+        { error: 'Template ID or URL is required for template mode' },
         { status: 400 }
       )
     }
@@ -159,21 +160,22 @@ async function processGeneration(
 
   try {
     if (body.mode === 'template') {
-      // Get template image
-      const { data: template, error: templateError } = await supabase
-        .from('template_images')
-        .select('storage_url')
-        .eq('id', body.template_id)
-        .single()
+      // Use template URL directly (from Image_library)
+      let templateUrl = body.template_url || body.template_id
+      if (!templateUrl) {
+        throw new Error('Template URL or ID is required')
+      }
 
-      if (templateError || !template) {
-        throw new Error('Template not found')
+      // Convert relative URLs to absolute
+      if (templateUrl.startsWith('/')) {
+        const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
+        templateUrl = `${appUrl}${templateUrl}`
       }
 
       // Perform face swap
       const result = await performFaceSwap({
         selfieUrl: body.selfie_url,
-        templateUrl: template.storage_url,
+        templateUrl: templateUrl,
       })
 
       outputUrl = result.imageUrl
